@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정보보안 포트폴리오 | 사이버보안 및 네트워크 보안 학습</title>
+    <meta name="description" content="정보보안 전문가를 목표로 프로그래밍, 네트워크 보안, OSI 7계층, Linux 시스템 보안, 웹 보안 및 AI 보안 기술을 학습하고 실습 프로젝트를 기록하는 포트폴리오입니다.">
+
+    <meta name="keywords" content="정보보안, 사이버보안, 정보보안 포트폴리오, 네트워크 보안, OSI 7계층, TCP/IP, Linux 보안, 시스템 보안, 웹 보안, Python 보안, AI 보안">
+
+    <meta name="author" content="AICYPER">
+
+    <!-- 검색엔진 색인 허용 -->
+    <meta name="robots" content="index, follow">
+
+    <!-- 모바일 최적화 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 검색 결과 및 SNS 공유 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="정보보안 포트폴리오 | AICYPER">
+    <meta property="og:url" content="https://aicyper.github.io/">
+    <meta property="og:site_name" content="AICYPER">
+
+    <!-- 대표 URL -->
+    <link rel="canonical" href="https://aicyper.github.io/">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #00f3ff;
+            --secondary-color: #ff003c;
+            --bg-color: #050505;
+            --surface-color: rgba(20, 20, 20, 0.7);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.8;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.08), transparent 25%);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(5, 5, 5, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            display: block;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.4));
+        }
+
+        header.scrolled .logo img {
+            height: 55px;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 14px rgba(0, 243, 255, 0.7));
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(5,5,5,1) 0%, rgba(5,5,5,0) 50%, rgba(5,5,5,1) 100%),
+                url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1600&auto=format&fit=crop') center/cover;
+            opacity: 0.25;
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            font-family: 'Noto Sans KR', 'Pretendard', sans-serif;
+            color: #ffffff;
+            letter-spacing: -1.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            line-height: 1.3;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary-color) 30%, #00a2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.5));
+            display: inline-block;
+        }
+
+        .hero-content p {
+            font-size: 1.35rem;
+            max-width: 900px;
+            color: var(--text-muted);
+            margin: 0 auto;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= SECTION ================= */
+        section {
+            padding: 10rem 10% 8rem 10%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 5rem;
+            color: #fff;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .content-box {
+            background: var(--surface-color);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .content-box:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.15);
+        }
+
+        /* ================= CARD ================= */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,243,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.15);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ================= LINKS ================= */
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .link-item {
+            background: var(--surface-color);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            padding: 22px 30px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-item::before {
+            content: '>';
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+        }
+
+        .link-item:hover::before {
+            transform: translateX(5px);
+        }
+
+        .link-item:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 243, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+        }
+
+        .link-item a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: bold;
+            width: 100%;
+            transition: color 0.3s ease;
+        }
+
+        .link-item:hover a {
+            color: var(--primary-color);
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.3);
+        }
+
+        /* ================= IMAGE GALLERY ================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03) translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.3);
+        }
+
+        /* ================= INTRO SECTION ================= */
+        .intro-box {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .intro-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .intro-image img {
+            width: 100%;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+
+        .intro-image img:hover {
+            transform: scale(1.02);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .intro-text {
+            flex: 1.3;
+            min-width: 300px;
+        }
+
+        .intro-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* ================= CODING SECTION ================= */
+        .code-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .code-card {
+            background: var(--surface-color);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .code-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.2);
+        }
+
+        .code-card::before {
+            content: "</>";
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 80px;
+            color: rgba(0, 243, 255, 0.05);
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.4s ease;
+        }
+
+        .code-card:hover::before {
+            color: rgba(0, 243, 255, 0.12);
+            transform: scale(1.1);
+        }
+
+        .code-card h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .code-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .code-card a {
+            text-decoration: none;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            padding: 10px 18px;
+            border-radius: 5px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .code-card a:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #020617;
+            padding: 50px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .visitor-count {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 24px 0 0;
+            perspective: 500px;
+        }
+
+        .visitor-digits {
+            display: flex;
+            justify-content: center;
+            gap: clamp(5px, 1.5vw, 10px);
+        }
+
+        .visitor-count-status {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            letter-spacing: normal;
+        }
+
+        .visitor-digit {
+            display: block;
+            width: clamp(30px, 8vw, 46px);
+            height: auto;
+            overflow: visible;
+            filter: drop-shadow(0 0 7px rgba(0, 243, 255, 0.6))
+                    drop-shadow(0 0 18px rgba(0, 243, 255, 0.25));
+            animation: visitor-digit-appear 0.45s both;
+        }
+
+        .visitor-digit-segment {
+            fill: rgba(0, 243, 255, 0.09);
+        }
+
+        .visitor-digit-segment.is-on {
+            fill: #b9fbff;
+        }
+
+        @keyframes visitor-digit-appear {
+            from {
+                opacity: 0;
+                transform: rotateX(-35deg) translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: rotateX(0) translateY(0);
+            }
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: text-shadow 0.3s;
+        }
+
+        footer a:hover {
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75), -0.025em 0.05em 0 rgba(0,0,255,0.75); }
+            14% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,0,0.75), -0.025em 0.05em 0 rgba(0,0,255,0.75); }
+            15% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); }
+            49% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); }
+            99% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); }
+            100% { text-shadow: -0.025em 0 0 rgba(255,0,0,0.75), -0.025em -0.025em 0 rgba(0,255,0,0.75), -0.025em -0.05em 0 rgba(0,0,255,0.75); }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:768px){
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 1rem 5%;
+            }
+
+            header.scrolled {
+                padding: 1rem 5%;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 6rem 5% 4rem 5%;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+
+            .content-box {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="logo">
+            <a href="#">
+                <img src="../img/aiLOGO.png" alt="AICYPER">
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#intro">학과 정보</a></li>
+                <li><a href="#security">보안 전문가</a></li>
+                <li><a href="#coding">프로그래밍</a></li>
+                <li><a href="#it">IT개론</a></li>
+                <li><a href="#gallery">갤러리</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1><span>보안 전문가</span> 성장 홈페이지</h1>
+            <p>
+                AI 소프트웨어학과 학생으로서
+                프로그래밍과 IT개론을 학습하며
+                미래의 사이버 보안 전문가를 목표로
+                성장 과정을 기록하는 포트폴리오 홈페이지입니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 1 ================= -->
+    <section id="intro">
+        <h2 class="section-title">1. 홈페이지 소개 & <span>보안 전문가란?</span></h2>
+
+        <div class="content-box intro-box">
+            <div class="intro-image">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
+                alt="보안 전문가 이미지">
+            </div>
+
+            <div class="intro-text">
+                <p>
+                    이 홈페이지는 AI 소프트웨어학과 학생으로서
+                    프로그래밍과 정보보안 분야를 학습하며 성장 과정을 기록하기 위해 제작한 포트폴리오 웹사이트입니다.
+                </p>
+                <br>
+                <p>
+                    보안 전문가는 네트워크와 시스템의 취약점을 분석하고
+                    사이버 공격으로부터 데이터를 보호하는 역할을 수행합니다.
+                </p>
+                <br>
+                <p>
+                    현재 HTML, CSS, JavaScript와 네트워크, Linux, AI 보안 기술을 학습하며
+                    미래의 보안 전문가를 목표로 성장하고 있습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 2 ================= -->
+    <section id="security">
+        <h2 class="section-title">2. 보안 전문가가 되기 위한 <span>과정</span></h2>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>프로그래밍 학습</h3>
+                <p>
+                    Python, C언어, JavaScript를 활용하여
+                    자동화 및 해킹 분석 능력을 개발합니다.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>네트워크 이해</h3>
+                <p>
+                    TCP/IP, OSI 7계층,
+                    라우팅과 패킷 분석 기술을 학습합니다.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Linux 서버</h3>
+                <p>
+                    Kali Linux와 Ubuntu를 기반으로
+                    서버 및 시스템 보안을 학습합니다.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>추천 자격증</h3>
+                <p>
+                    정보보안기사, 네트워크관리사,
+                    리눅스마스터, CISSP 등을 목표로 학습합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 3 ================= -->
+    <section id="coding">
+        <h2 class="section-title">3. 프로그래밍 <span>수업 프로젝트</span></h2>
+
+        <div class="code-grid">
+            <div class="code-card">
+                <h3>HTML5 기초</h3>
+                <p>
+                    HTML5 태그 구조와 웹 문서의 기본 뼈대를 학습합니다.
+                </p>
+                <a href="tag/tag.html">프로젝트 보기</a>
+            </div>
+
+            <div class="code-card">
+                <h3>CSS 애니메이션</h3>
+                <p>
+                    Flexbox, Grid, Hover 효과,
+                    애니메이션을 활용하여 제작한
+                    UI 디자인 실습 프로젝트입니다.
+                </p>
+                <a href="tag/tagCssReal.html">프로젝트 보기</a>
+            </div>
+
+            <div class="code-card">
+                <h3>JavaScript</h3>
+                <p>
+                    JavaScript를 활용하여
+                    동적인 웹페이지를 구현하고
+                    다양한 기능을 학습한 프로젝트입니다.
+                </p>
+                <a href="tag/tagJavaScript.html">프로젝트 보기</a>
+            </div>
+
+            <div class="code-card">
+                <h3>파이썬</h3>
+                <p>
+                    프로그래밍의 여러 언어중 하나인
+                    파이썬을 통해 여러 내용들을 학습합니다.
+                </p>
+                <a href="tag/tagPython.html">프로젝트 보기</a>
+            </div>
+
+            <div class="code-card">
+                <h3>임시 계획서</h3>
+                <p>
+                    일단 임시로 만들어둔 앞으로의 계획서 입니다.
+                </p>
+                <a href="myinterest.html">프로젝트 보기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 4 ================= -->
+    <section id="it">
+        <h2 class="section-title">4. IT개론 <span>문서 자료</span></h2>
+
+        <div class="link-list">
+            <div class="link-item">
+                <a href="osihtmltag.html">
+                    OSI 7계층 정리 문서
+                </a>
+            </div>
+
+            <div class="link-item">
+                <a href="https://docs.google.com/document/d/e/2PACX-1vT16Z0kO-B4uazu5raP7nFHdTttxLV2J0w2XSIzLwGzNGLpywmBoS1hWPdupqM3bXNCB1g5eq0nlyOY/pub">
+                    바이러스와 데이터 문서
+                </a>
+            </div>
+
+            <div class="link-item">
+                <a href="https://docs.google.com/document/d/e/2PACX-1vQSPGaCVZNAs6Vdu1kwPaNUkDpIzErtSpmpc4RLuFOj2jowC2ESh5zGXkO2fzuKpA5J_42cPGV6SciS/pub">
+                    AICE의 AIDU의 용어 정리 문서
+                </a>
+            </div>
+
+            <div class="link-item">
+                <a href="https://docs.google.com/document/d/e/2PACX-1vTc7L8P-c_dB6sxzw18YeZNOWE1L1H76goTpiXLpNk8khwMahhbrrUePW0Ey8XHMW3oj8NmksO_3ISq/pub">
+                    인공지능관련 자연어처리 기술
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 5 ================= -->
+    <section id="gallery">
+        <h2 class="section-title">5. AI 생성 <span>보안 이미지 갤러리</span></h2>
+
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+            alt="보안 이미지">
+
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
+            alt="AI 이미지">
+
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
+            alt="해킹 이미지">
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <p>
+            © 2026 AI Security Portfolio. 2026-05-12
+        </p>
+        <p>
+            Email :
+            <a href="mailto:aiyittaehee@gmail.com">
+                aiyittaehee@gmail.com
+            </a>
+        </p>
+        <div class="visitor-count" id="visitor-count" role="img" aria-label="방문자 수를 불러오는 중">
+            <span class="visitor-count-status">방문자 수를 불러오는 중...</span>
+        </div>
+    </footer>
+
+    <script>
+        const visitorCount = document.getElementById('visitor-count');
+        const visitorSegments = {
+            a: 'M14 4H50L56 10L50 16H14L8 10Z',
+            b: 'M52 12L58 18V43L52 49L46 43V18Z',
+            c: 'M52 51L58 57V82L52 88L46 82V57Z',
+            d: 'M14 84H50L56 90L50 96H14L8 90Z',
+            e: 'M6 57L12 51L18 57V82L12 88L6 82Z',
+            f: 'M6 18L12 12L18 18V43L12 49L6 43Z',
+            g: 'M14 44H50L56 50L50 56H14L8 50Z'
+        };
+        const visitorDigitSegments = [
+            'abcdef',
+            'bc',
+            'abged',
+            'abgcd',
+            'fgbc',
+            'afgcd',
+            'afgecd',
+            'abc',
+            'abcdefg',
+            'abfgcd'
+        ];
+
+        const visitorCountCacheKey = 'aicyper-visitor-count';
+
+        function renderVisitorCount(count, status) {
+            const svgNamespace = 'http://www.w3.org/2000/svg';
+            const digits = document.createElement('span');
+            digits.className = 'visitor-digits';
+
+            for (const [index, digit] of [...count].entries()) {
+                const svg = document.createElementNS(svgNamespace, 'svg');
+                svg.setAttribute('class', 'visitor-digit');
+                svg.setAttribute('viewBox', '0 0 64 100');
+                svg.setAttribute('aria-hidden', 'true');
+                svg.style.animationDelay = `${index * 45}ms`;
+
+                for (const [segment, path] of Object.entries(visitorSegments)) {
+                    const shape = document.createElementNS(svgNamespace, 'path');
+                    shape.setAttribute('d', path);
+                    shape.setAttribute('class', `visitor-digit-segment${visitorDigitSegments[Number(digit)].includes(segment) ? ' is-on' : ''}`);
+                    svg.appendChild(shape);
+                }
+                digits.appendChild(svg);
+            }
+
+            visitorCount.replaceChildren(digits);
+            if (status) {
+                const statusMessage = document.createElement('span');
+                statusMessage.className = 'visitor-count-status';
+                statusMessage.textContent = status;
+                visitorCount.appendChild(statusMessage);
+            }
+            visitorCount.setAttribute('aria-label', status
+                ? `누적 방문자 수 ${count}명. ${status}`
+                : `누적 방문자 수 ${count}명`);
+        }
+
+        let cachedVisitorCount = null;
+        try {
+            const storedCount = localStorage.getItem(visitorCountCacheKey);
+            if (/^\d+$/.test(storedCount || '')) {
+                cachedVisitorCount = storedCount;
+                renderVisitorCount(cachedVisitorCount, '저장된 방문자 수 · 최신 수 확인 중');
+            }
+        } catch (error) {
+            console.warn('저장된 방문자 수를 읽지 못했습니다.', error);
+        }
+
+        const visitorCountController = new AbortController();
+        const visitorCountTimeout = window.setTimeout(() => visitorCountController.abort(), 10000);
+
+        fetch('https://api.visitorbadge.io/api/visitors?path=aicyper.github.io&label=', {
+            cache: 'no-store',
+            signal: visitorCountController.signal
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Visitor counter request failed: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(svgText => {
+                const badge = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+                const count = badge.querySelector('title')?.textContent?.trim();
+                if (!/^\d+$/.test(count || '')) {
+                    throw new Error('Visitor counter returned an invalid count');
+                }
+
+                renderVisitorCount(count, '');
+                try {
+                    localStorage.setItem(visitorCountCacheKey, count);
+                } catch (error) {
+                    console.warn('방문자 수를 저장하지 못했습니다.', error);
+                }
+            })
+            .catch(error => {
+                console.error('방문자 수를 불러오지 못했습니다.', error);
+                if (cachedVisitorCount) {
+                    renderVisitorCount(cachedVisitorCount, '저장된 방문자 수 · 최신 수를 불러오지 못했습니다');
+                    return;
+                }
+
+                const statusMessage = document.createElement('span');
+                statusMessage.className = 'visitor-count-status';
+                statusMessage.textContent = '방문자 수를 일시적으로 불러오지 못했습니다.';
+                visitorCount.replaceChildren(statusMessage);
+                visitorCount.setAttribute('aria-label', '방문자 수를 일시적으로 불러오지 못했습니다.');
+            })
+            .finally(() => {
+                window.clearTimeout(visitorCountTimeout);
+            });
+
+        // Navbar effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
